@@ -1,6 +1,6 @@
 # Working on physlib_MathematicalPhysics
 
-Read the [README](../README.md) first, then the index of the records, `.ai/memory/MEMORY.md`, and only the records that
+Read the [README](README.md) first, then the index of the records, `.ai/memory/MEMORY.md`, and only the records that
 the task needs. Prove something new only when Tony asks for it.
 
 The shared repository, UI, documentation and build conventions are still being settled. Until they are, add no
@@ -22,6 +22,8 @@ lake env lean scripts/CheckAxioms.lean  # no sorry, standard axioms only
 
 CI runs the same steps on every pull request. Report the last line of the axiom check with each result. Import each
 new file in `PhyslibMathematicalPhysics.lean` and give it a row in the README table.
+
+Keep handwritten files out of `docs/`. In the sister libraries a script writes that folder and deletes other pages in it.
 
 ## Proofs
 
