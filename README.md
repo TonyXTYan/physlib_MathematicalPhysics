@@ -45,5 +45,5 @@ lake env lean scripts/CheckAxioms.lean  # no sorry, standard axioms only
 - [physlib_ClassicalMechanics](https://github.com/TonyXTYan/physlib_ClassicalMechanics), and a library of its own for
   each of several other fields of physics
 
-Notes for contributors: [AGENTS.md](AGENTS.md). Still to be decided:
+Notes for contributors: [docs/contributing.md](docs/contributing.md). Still to be decided:
 [open questions](.ai/memory/project_open-questions.md). Released under the [Apache 2.0 licence](LICENSE).
