@@ -1,1 +1,1 @@
-Read [README.md](README.md) for scope and current status; do not introduce architecture or dependency pins before the shared ecosystem conventions settle.
+Read [README.md](README.md) for scope and current status and [CONTRIBUTING.md](CONTRIBUTING.md) before a change; do not introduce architecture or dependency pins beyond this skeleton before the shared ecosystem conventions settle.
