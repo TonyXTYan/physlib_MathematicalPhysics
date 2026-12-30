@@ -2,7 +2,7 @@
 
 Lean 4 extensions for mathematical structures and methods used in physics.
 
-> **Status:** Just started. One small file shows that the build works. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
+> **Status:** The first results cover rotations and periodic diffusion. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
 
 ## Planned scope
 
@@ -24,6 +24,13 @@ This library uses those definitions and results, and is for what they don't cove
 | Result | Lean | Conditions |
 | --- | --- | --- |
 | With `K v = ω × v`, `K² = ω ωᵀ − (ω·ω) 1` and `K³ = −(ω·ω) K`. The second is what lets the exponential series of a rotation be summed. | `crossProductMatrix_sq`, `crossProductMatrix_pow_three` (`LinearAlgebra/CrossProductMatrix`) | Any real `ω` with three components, for Physlib's `Matrix.crossProductMatrix`. |
+| The centred diffusion stencil on a rectangular periodic grid gives decay rate `r(k) = ∑ᵢ (4D/hᵢ²) sin²(πkᵢ/Nᵢ)`. A maximum is attained at `kᵢ = ⌊Nᵢ/2⌋`, including odd sizes. | `stencil_cos`, `rate_le_fastest` ([`NumericalAnalysis/PeriodicDiffusion`](PhyslibMathematicalPhysics/NumericalAnalysis/PeriodicDiffusion.lean)) | Constant scalar diffusivity `D ≥ 0`, spacing `hᵢ > 0`, at least two cells on each of finitely many axes. |
+| Every Fourier mode has forward Euler gain of magnitude at most one iff `Δt ≤ 2/max r`. At equality a fastest mode reverses sign. | `stable_iff`, `gain_at_limit`, `gain_constant` (same file) | At least one axis, `D > 0`, positive spacings and `Δt ≥ 0`. |
+
+For example, an axis with four cells, spacing 1 m and diffusivity 1 m²/s has
+maximum decay rate 4 s⁻¹ at index 2. A 0.5 s step flips this mode and preserves
+the constant mode. The statements concern exact real gains. They do not address
+rounding, accuracy, or the completeness of the discrete Fourier basis.
 
 ## Build
 
