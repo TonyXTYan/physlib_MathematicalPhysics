@@ -26,10 +26,12 @@ This library uses those definitions and results, and is for what they don't cove
 | With `K v = ω × v`, `K² = ω ωᵀ − (ω·ω) 1` and `K³ = −(ω·ω) K`. The second is what lets the exponential series of a rotation be summed. | `crossProductMatrix_sq`, `crossProductMatrix_pow_three` (`LinearAlgebra/CrossProductMatrix`) | Any real `ω` with three components, for Physlib's `Matrix.crossProductMatrix`. |
 | The centred diffusion stencil on a rectangular periodic grid gives decay rate `r(k) = ∑ᵢ (4D/hᵢ²) sin²(πkᵢ/Nᵢ)`. A maximum is attained at `kᵢ = ⌊Nᵢ/2⌋`, including odd sizes. | `stencil_cos`, `rate_le_fastest` ([`NumericalAnalysis/PeriodicDiffusion`](PhyslibMathematicalPhysics/NumericalAnalysis/PeriodicDiffusion.lean)) | Constant scalar diffusivity `D ≥ 0`, spacing `hᵢ > 0`, at least two cells on each of finitely many axes. |
 | Every Fourier mode has forward Euler gain of magnitude at most one iff `Δt ≤ 2/max r`. At equality a fastest mode reverses sign. | `stable_iff`, `gain_at_limit`, `gain_constant` (same file) | At least one axis, `D > 0`, positive spacings and `Δt ≥ 0`. |
+| Heun and classical RK4 have sharp modal limits `2/max r` and `ρ/max r`. Here ρ is the unique real root of `x³ − 4x² + 12x − 24 = 0`, between 2.7852935634052816 and 2.7852935634052817. Both give gain +1 on a fastest mode at their respective limits. | `heun_stages`, `rk4_stages`, `rk4Radius_spec`, `rk4_root_unique`, `heun_stable_iff`, `rk4_stable_iff`, `gains_at_limits` ([`NumericalAnalysis/RungeKuttaDiffusion`](PhyslibMathematicalPhysics/NumericalAnalysis/RungeKuttaDiffusion.lean)) | Same grid and hypotheses as the Euler limit, with the explicit trapezoidal rule or the classical four-stage scheme. |
 
 For example, an axis with four cells, spacing 1 m and diffusivity 1 m²/s has
 maximum decay rate 4 s⁻¹ at index 2. A 0.5 s step flips this mode and preserves
-the constant mode. The statements concern exact real gains. They do not address
+the constant mode under Euler. Heun leaves both modes unchanged. RK4 reaches
+its own limit at about 0.6963 s. The statements concern exact real gains. They do not address
 rounding, accuracy, or the completeness of the discrete Fourier basis.
 
 ## Build
