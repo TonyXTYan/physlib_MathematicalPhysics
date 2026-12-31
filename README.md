@@ -4,6 +4,12 @@ Lean 4 extensions for mathematical structures and methods used in physics.
 
 > **Status:** The first results cover rotations and periodic diffusion. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
 
+**Look a result up** in the [plain-text reference](docs/README.md), which gives every statement with all of its
+hypotheses, or search the [list of declarations](docs/declarations.tsv).
+
+The [documentation website](https://tonyxtyan.github.io/physlib_MathematicalPhysics/) is made from the same
+compiled library when `main` changes.
+
 ## Planned scope
 
 - Inventory existing Mathlib and Physlib mathematics coverage
@@ -41,6 +47,8 @@ lake exe cache get                      # prebuilt Mathlib
 lake build
 lake env lean scripts/CheckAxioms.lean  # no sorry, standard axioms only
 ```
+
+After a change to a statement or a docstring, run `lake env lean --run scripts/AgentDocs.lean` and commit `docs/`.
 
 ## Related projects
 
