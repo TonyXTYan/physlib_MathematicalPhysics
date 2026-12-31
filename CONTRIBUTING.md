@@ -15,15 +15,22 @@ and proofs about an algorithm of [MathKit](https://github.com/TonyXTYan/MathKit)
 ## Build and check
 
 ```sh
-lake exe cache get                      # prebuilt Mathlib
+lake exe cache get                          # prebuilt Mathlib
 lake build
-lake env lean scripts/CheckAxioms.lean  # no sorry, standard axioms only
+lake env lean scripts/CheckAxioms.lean      # no sorry, standard axioms only
+lake env lean --run scripts/AgentDocs.lean  # writes docs/ again; commit the result
 ```
 
 CI runs the same steps on every pull request. Report the last line of the axiom check with each result. Import each
 new file in `PhyslibMathematicalPhysics.lean` and give it a row in the README table.
 
-Keep handwritten files out of `docs/`. In the sister libraries a script writes that folder and deletes other pages in it.
+`docs/` is the [plain-text reference](docs/README.md), made from the compiled library. Write it again, after
+`lake build`, whenever a statement or a docstring changes or a file is added. Never edit it by hand, and keep other files
+out of it, because the script deletes other pages there. CI fails if it is out of date and prints the missing change as a
+patch. Pull requests share it, so merge them one at a time and make `docs/` again on the next branch first.
+
+`.github/workflows/docs-site.yml` makes the [website](https://tonyxtyan.github.io/physlib_MathematicalPhysics/) again
+when the library or the README changes on `main`.
 
 ## Proofs
 
