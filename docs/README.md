@@ -1,8 +1,8 @@
 # PhyslibMathematicalPhysics: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-10 theorems and 4 definitions (with structures and instances) in
-2 files.
+26 theorems and 8 definitions (with structures and instances) in
+3 files.
 
 **How to find something**
 
@@ -40,3 +40,4 @@ they are out of date.
 `NumericalAnalysis/`
 
 - [Diffusion on a rectangular periodic grid](PhyslibMathematicalPhysics/NumericalAnalysis/PeriodicDiffusion.md): `PhyslibMathematicalPhysics.NumericalAnalysis.PeriodicDiffusion`, 8 theorems, 4 definitions
+- [Heun and classical RK4 on the periodic heat equation](PhyslibMathematicalPhysics/NumericalAnalysis/RungeKuttaDiffusion.md): `PhyslibMathematicalPhysics.NumericalAnalysis.RungeKuttaDiffusion`, 16 theorems, 4 definitions
